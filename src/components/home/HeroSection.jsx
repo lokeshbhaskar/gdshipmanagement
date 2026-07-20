@@ -54,7 +54,11 @@ const HeroSection = () => {
           >
             GDSHIP MANAGEMENT PRIVATE LIMITED
           </MotionH1>
-
+          <p className="text-white text-base md:text-lg lg:text-lg font-medium tracking-wide drop-shadow-md">
+            RSPL NO . -MUM 162254
+            (16/07/2024 -16/07/29)
+          </p>
+          
           <MotionH2
             variants={textVariant}
             initial="hidden"
