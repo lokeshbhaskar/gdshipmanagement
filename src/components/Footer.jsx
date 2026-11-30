@@ -101,8 +101,8 @@ const Footer = () => {
             <div className="mb-4 flex items-start gap-3 text-sm text-[#B4CBE0]">
               <FiMapPin className="mt-1 text-[#DCEBFA]" />
               <p>
-              GDSHIP Management Private Limited, Plot No. 3, Ground Floor, Radhika Vihar Phase 2,
-              NH-2, Krishna Nagar, Near City Center Mall, Mathura, Uttar Pradesh 281001
+              GDSHIP Management Private Limited, SF 2A, MOTI MANJIL RADHIKA
+              VIHAR MATHURA UTTAR PRADESH 281001
               </p>
             </div>
 

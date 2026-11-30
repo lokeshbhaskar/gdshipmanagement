@@ -83,10 +83,10 @@ const Navbar = () => {
       >
         <div className="max-w-7xl mx-auto flex justify-between items-center px-4 py-2 lg:py-3">
           <div className="flex items-center gap-2">
-            <CiLocationOn className="text-xl shrink-0" />
-            <div className="flex flex-col text-xs lg:text-sm leading-tight">
-              <span>Plot No. 3, Ground Floor, Radhika Vihar Phase 2</span>
-              <span>NH-2, Krishna Nagar, Near City Center Mall, Mathura, U.P. - 281001</span>
+            <CiLocationOn className="text-xl" />
+            <div className="flex flex-col text-xs lg:text-sm">
+              <span>SF 2A, MOTI MANJIL RADHIKA VIHAR</span>
+              <span>MATHURA, U.P. - 281001</span>
             </div>
           </div>
 
@@ -112,7 +112,7 @@ const Navbar = () => {
       </div>
 
       <div
-        className={`fixed left-1/2 -translate-x-1/2 z-40 w-[90%] transition-all  duration-500 lg:w-[80%] bg-white/90 backdrop-blur-lg border border-white/30 rounded-lg shadow-md flex justify-between items-center px-6 text-[#1A334E] font-semibold  ${isMobile ? "h-15" : "h-20"} ${showTopbar ? "top-20" : "top-4"}`}
+        className={`fixed left-1/2 -translate-x-1/2 z-40 w-[90%] transition-all  duration-500 lg:w-[80%] bg-white/90 backdrop-blur-lg border border-white/30 rounded-lg shadow-md flex justify-between items-center px-6 text-[#1A334E] font-semibold  ${isMobile ? "h-15" : "h-20"} ${showTopbar ? "top-16" : "top-4"}`}
       >
         <div className="hidden lg:flex items-center gap-6 text-[#ffffff]">
           <Link

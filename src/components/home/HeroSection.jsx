@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 
 const HeroSection = () => {
   const MotionH1 = motion.h1;
+  const MotionH2 = motion.h2;
   const MotionP = motion.p;
   const images = [
     "/shiphome1.jpg",
@@ -40,7 +41,7 @@ const HeroSection = () => {
 
       <div className="absolute inset-0 bg-black/30"></div>
 
-      <div className="relative z-10 container mx-auto px-4 md:px-8 lg:px-16 min-h-screen flex flex-col lg:flex-row items-center justify-between pt-28 md:pt-36 lg:pt-40 gap-8 lg:gap-12">
+      <div className="relative z-10 container mx-auto px-4 md:px-8 lg:px-16 min-h-screen flex flex-col lg:flex-row items-center justify-between pt-24 lg:pt-28 gap-8 lg:gap-12">
 
         <div className="w-full lg:w-1/3 text-left space-y-3 overflow-hidden">
 
@@ -53,25 +54,26 @@ const HeroSection = () => {
           >
             GDSHIP MANAGEMENT PRIVATE LIMITED
           </MotionH1>
-          <MotionP
-            variants={textVariant}
-            initial="hidden"
-            animate="visible"
-            custom={0.3}
-            className="text-[#E8B84B] text-sm md:text-base font-semibold tracking-wide drop-shadow-md"
-          >
-            Issued by DGMA (Government of India)
-          </MotionP>
           <p className="text-white text-base md:text-lg lg:text-lg font-medium tracking-wide drop-shadow-md">
             RSPL NO . -MUM 162254
             (16/07/2024 -16/07/29)
           </p>
+          
+          <MotionH2
+            variants={textVariant}
+            initial="hidden"
+            animate="visible"
+            custom={0.4}
+            className="text-white text-xl md:text-2xl lg:text-2xl font-semibold tracking-wide font-serif drop-shadow-md"
+          >
+            ISO 9001-2015 Certified Ship Management Excellence
+          </MotionH2>
 
           <MotionP
             variants={textVariant}
             initial="hidden"
             animate="visible"
-            custom={0.5}
+            custom={0.6}
             className="text-[#F9F7F4] text-sm md:text-md leading-relaxed font-sans drop-shadow-md"
           >
             Government-approved maritime solutions delivering efficient vessel
