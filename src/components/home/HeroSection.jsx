@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, Phone, Shield, Award } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 
 const images = [
   "/shiphome1.jpg",
@@ -103,35 +103,6 @@ const HeroSection = () => {
 
         {/* Left column — text */}
         <div className="w-full lg:w-[52%] flex flex-col gap-5">
-
-          {/* Top credential pills */}
-          <motion.div
-            variants={fadeUp(0.1)}
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            className="flex flex-wrap gap-3"
-          >
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase"
-              style={{
-                background: "rgba(201,146,42,0.15)",
-                border: "1px solid rgba(201,146,42,0.4)",
-                color: "#E8B84B",
-              }}
-            >
-              <Shield size={11} />
-              ISO 9001:2015 Certified
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase"
-              style={{
-                background: "rgba(26,77,122,0.25)",
-                border: "1px solid rgba(26,77,122,0.5)",
-                color: "#8FAAC5",
-              }}
-            >
-              <Award size={11} />
-              RSPL NO. MUM 162254
-            </span>
-          </motion.div>
 
           {/* Company name */}
           <motion.h1
@@ -310,20 +281,6 @@ const HeroSection = () => {
                   "linear-gradient(to top, rgba(2,22,40,0.8) 0%, transparent 60%)",
               }}
             />
-
-            {/* ISO badge overlay */}
-            <div
-              className="absolute top-4 right-4 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold"
-              style={{
-                background: "rgba(2,22,40,0.85)",
-                border: "1px solid rgba(201,146,42,0.5)",
-                color: "#E8B84B",
-                backdropFilter: "blur(8px)",
-              }}
-            >
-              <Shield size={11} />
-              ISO 9001:2015
-            </div>
 
             {/* Dot indicators */}
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
