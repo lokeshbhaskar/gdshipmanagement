@@ -1,336 +1,126 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { Link } from "react-router-dom";
-import { ArrowRight, Phone } from "lucide-react";
-
-const images = [
-  "/shiphome1.jpg",
-  "/shiphome2.jpg",
-  "/shiphome3.jpg",
-  "/shiphome4.jpg",
-  "/shiphome5.jpg",
-];
-
-// Animation variants
-const fadeUp = (delay = 0) => ({
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: "easeOut", delay },
-  },
-});
-
-const fadeIn = (delay = 0) => ({
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { duration: 0.7, ease: "easeOut", delay },
-  },
-});
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 
 const HeroSection = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const heroRef = useRef(null);
-  const isInView = useInView(heroRef, { once: true });
+  const MotionH1 = motion.h1;
+  const MotionP = motion.p;
+  const images = [
+    "/shiphome1.jpg",
+    "/shiphome2.jpg",
+    "/shiphome3.jpg",
+    "/shiphome4.jpg",
+    "/shiphome5.jpg",
+  ];
 
-  // Auto-advance slideshow
+  const [currentIndex, setCurrentIndex] = useState(0);
+
   useEffect(() => {
     const interval = setInterval(() => {
-      setIsTransitioning(true);
-      setTimeout(() => {
-        setCurrentIndex((prev) => (prev + 1) % images.length);
-        setIsTransitioning(false);
-      }, 400);
-    }, 3500);
-    return () => clearInterval(interval);
-  }, []);
+      setCurrentIndex((prev) => (prev + 1) % images.length);
+    }, 2500);
 
-  const goToSlide = (idx) => {
-    if (idx === currentIndex) return;
-    setIsTransitioning(true);
-    setTimeout(() => {
-      setCurrentIndex(idx);
-      setIsTransitioning(false);
-    }, 300);
+    return () => clearInterval(interval);
+  }, [images.length]);
+
+  const textVariant = {
+    hidden: { opacity: 0, y: 30 },
+    visible: (delay) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.8,
+        ease: "easeOut",
+        delay: delay,
+      },
+    }),
   };
 
   return (
-    <section
-      ref={heroRef}
-      className="relative w-full min-h-screen overflow-hidden flex items-center"
-      style={{ backgroundColor: "#021628" }}
-    >
-      {/* ── Background slideshow ── */}
-      <div className="absolute inset-0 z-0">
-        {images.map((img, i) => (
-          <div
-            key={i}
-            className="absolute inset-0 transition-opacity duration-700"
-            style={{ opacity: i === currentIndex && !isTransitioning ? 1 : 0 }}
-          >
-            <img
-              src={img}
-              alt=""
-              className="w-full h-full object-cover"
-              loading={i === 0 ? "eager" : "lazy"}
-            />
-          </div>
-        ))}
-        {/* Multi-layer overlay */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(105deg, rgba(2,22,40,0.93) 0%, rgba(2,22,40,0.80) 45%, rgba(2,22,40,0.55) 100%)",
-          }}
-        />
-        {/* Bottom vignette */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-40"
-          style={{
-            background:
-              "linear-gradient(to top, rgba(2,22,40,1) 0%, transparent 100%)",
-          }}
-        />
-      </div>
+    <section className="w-full min-h-screen bg-[#022346] relative overflow-hidden">
 
-      {/* ── Main content ── */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-14 min-h-screen flex flex-col lg:flex-row items-center gap-12 lg:gap-16"
-        style={{ paddingTop: "clamp(100px, 16vw, 120px)", paddingBottom: "3rem" }}
-      >
+      <div className="absolute inset-0 bg-black/30"></div>
 
-        {/* Left column — text */}
-        <div className="w-full lg:w-[52%] flex flex-col gap-5">
+      <div className="relative z-10 container mx-auto px-4 md:px-8 lg:px-16 min-h-screen flex flex-col lg:flex-row items-center justify-between pt-28 md:pt-36 lg:pt-40 gap-8 lg:gap-12">
 
-          {/* Company name */}
-          <motion.h1
-            variants={fadeUp(0.2)}
+        <div className="w-full lg:w-1/3 text-left space-y-3 overflow-hidden">
+
+          <MotionH1
+            variants={textVariant}
             initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            className="font-display leading-[1.1] tracking-tight"
-            style={{
-              fontSize: "clamp(2rem, 4vw, 3.25rem)",
-              color: "#F0F6FC",
-              fontWeight: 700,
-            }}
+            animate="visible"
+            custom={0.2}
+            className="text-[#F4EDE8] text-4xl md:text-4xl lg:text-4xl font-extrabold tracking-tight leading-tight font-serif drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)]"
           >
-            GD Ship Management
-            <span className="block" style={{ color: "#E8B84B" }}>
-              Private Limited
-            </span>
-          </motion.h1>
-
-          {/* DGMA Issuer line */}
-          <motion.p
-            variants={fadeUp(0.28)}
+            GDSHIP MANAGEMENT PRIVATE LIMITED
+          </MotionH1>
+          <MotionP
+            variants={textVariant}
             initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            className="text-sm font-semibold tracking-wide font-body"
-            style={{ color: "#E8B84B", marginTop: "-4px" }}
+            animate="visible"
+            custom={0.3}
+            className="text-[#E8B84B] text-sm md:text-base font-semibold tracking-wide drop-shadow-md"
           >
             Issued by DGMA (Government of India)
-          </motion.p>
+          </MotionP>
+          <p className="text-white text-base md:text-lg lg:text-lg font-medium tracking-wide drop-shadow-md">
+            RSPL NO . -MUM 162254
+            (16/07/2024 -16/07/29)
+          </p>
 
-          {/* Subtitle */}
-          <motion.p
-            variants={fadeUp(0.35)}
+          <MotionP
+            variants={textVariant}
             initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            className="text-base sm:text-lg leading-relaxed font-body"
-            style={{ color: "#8FAAC5", maxWidth: "480px" }}
+            animate="visible"
+            custom={0.5}
+            className="text-[#F9F7F4] text-sm md:text-md leading-relaxed font-sans drop-shadow-md"
           >
-            Government-approved maritime management delivering safe, efficient,
-            and commercially optimised vessel operations across global routes.
-          </motion.p>
+            Government-approved maritime solutions delivering efficient vessel
+            operations and comprehensive crew management services worldwide.
+          </MotionP>
 
-          {/* Divider */}
-          <motion.div
-            variants={fadeIn(0.45)}
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            className="w-16 h-px"
-            style={{ background: "rgba(201,146,42,0.6)" }}
-          />
-
-          {/* RSPL validity */}
-          <motion.p
-            variants={fadeUp(0.45)}
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            className="text-sm font-body"
-            style={{ color: "#6988A8" }}
-          >
-            Recruitment Services Provider · Valid: 16/07/2024 – 16/07/2029
-          </motion.p>
-
-          {/* CTAs */}
-          <motion.div
-            variants={fadeUp(0.55)}
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            className="flex flex-wrap gap-4 mt-2"
-          >
-            <Link
-              to="/contact"
-              id="hero-cta-contact"
-              className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-all duration-300 hover:shadow-lg"
-              style={{
-                background: "linear-gradient(135deg, #C9922A 0%, #E8B84B 100%)",
-                color: "#021628",
-                boxShadow: "0 4px 20px rgba(201,146,42,0.35)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.boxShadow =
-                  "0 6px 28px rgba(201,146,42,0.55)";
-                e.currentTarget.style.transform = "translateY(-1px)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.boxShadow =
-                  "0 4px 20px rgba(201,146,42,0.35)";
-                e.currentTarget.style.transform = "translateY(0)";
-              }}
-            >
-              Get in Touch
-              <ArrowRight size={16} />
-            </Link>
-
-            <a
-              href="tel:+919467842122"
-              id="hero-cta-phone"
-              className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-all duration-300"
-              style={{
-                background: "rgba(26,77,122,0.20)",
-                border: "1px solid rgba(26,77,122,0.55)",
-                color: "#C8DCF0",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = "rgba(201,146,42,0.6)";
-                e.currentTarget.style.color = "#E8B84B";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "rgba(26,77,122,0.55)";
-                e.currentTarget.style.color = "#C8DCF0";
-              }}
-            >
-              <Phone size={15} />
-              +91 9467842122
-            </a>
-          </motion.div>
-
-          {/* Trust strip */}
-          <motion.div
-            variants={fadeIn(0.7)}
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            className="flex items-center gap-6 mt-4 flex-wrap"
-          >
-            {[
-              { value: "15+", label: "Years Experience" },
-              { value: "24/7", label: "Operations" },
-              { value: "Global", label: "Reach" },
-            ].map((s, i) => (
-              <div key={i} className="flex flex-col">
-                <span
-                  className="text-xl font-bold font-display stat-glow"
-                  style={{ color: "#E8B84B" }}
-                >
-                  {s.value}
-                </span>
-                <span className="text-xs font-body" style={{ color: "#6988A8" }}>
-                  {s.label}
-                </span>
-              </div>
-            ))}
-          </motion.div>
         </div>
 
-        {/* Right column — slideshow card */}
-        <motion.div
-          variants={fadeIn(0.3)}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="w-full lg:w-[48%] flex-shrink-0"
-        >
-          <div
-            className="relative overflow-hidden rounded-2xl shadow-2xl"
-            style={{
-              aspectRatio: "16/10",
-              border: "1px solid rgba(30,58,92,0.8)",
-              boxShadow: "0 32px 80px rgba(0,0,0,0.65)",
-            }}
-          >
-            {/* Images */}
-            {images.map((img, i) => (
-              <img
-                key={i}
-                src={img}
-                alt={`Maritime vessel ${i + 1}`}
-                className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700"
-                style={{ opacity: i === currentIndex && !isTransitioning ? 1 : 0 }}
-                loading={i === 0 ? "eager" : "lazy"}
-              />
-            ))}
+        <div className="w-full lg:w-2/3 flex justify-center lg:justify-end">
+          <div className="relative w-full aspect-video overflow-hidden rounded-3xl shadow-[0_30px_70px_rgba(0,0,0,0.6)]
+                          mb-20 sm:mb-8 md:mb-10 lg:mb-0">
 
-            {/* Bottom gradient on card */}
             <div
-              className="absolute inset-0 pointer-events-none"
+              className="flex h-full transition-transform duration-900 ease-in-out"
               style={{
-                background:
-                  "linear-gradient(to top, rgba(2,22,40,0.8) 0%, transparent 60%)",
+                transform: `translateX(-${currentIndex * 100}%)`,
               }}
-            />
-
-            {/* Dot indicators */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-              {images.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => goToSlide(i)}
-                  aria-label={`Go to slide ${i + 1}`}
-                  className="rounded-full transition-all duration-300 cursor-pointer"
-                  style={{
-                    width: i === currentIndex ? "24px" : "8px",
-                    height: "8px",
-                    background:
-                      i === currentIndex
-                        ? "#E8B84B"
-                        : "rgba(255,255,255,0.35)",
-                  }}
-                />
+            >
+              {images.map((img, index) => (
+                <div key={index} className="min-w-full h-full">
+                  <img
+                    src={img}
+                    alt={`Ship ${index + 1}`}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               ))}
             </div>
+
+            <div className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent pointer-events-none"></div>
+
+            <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-3">
+              {images.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentIndex(index)}
+                  className={`w-3 h-3 cursor-pointer rounded-full transition-all duration-300 ${
+                    currentIndex === index
+                      ? "bg-white scale-125"
+                      : "bg-white/50"
+                  }`}
+                ></button>
+              ))}
+            </div>
+
           </div>
+        </div>
 
-          {/* Card caption */}
-          <p
-            className="text-center text-xs mt-3 font-body"
-            style={{ color: "#4A6A88" }}
-          >
-            Professional Vessel Management · Global Operations
-          </p>
-        </motion.div>
       </div>
-
-      {/* Scroll cue */}
-      <motion.div
-        variants={fadeIn(1.0)}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10"
-      >
-        <span className="text-xs tracking-widest uppercase font-body" style={{ color: "#4A6A88" }}>
-          Scroll
-        </span>
-        <div
-          className="w-px h-10 origin-top"
-          style={{
-            background:
-              "linear-gradient(to bottom, rgba(201,146,42,0.6), transparent)",
-          }}
-        />
-      </motion.div>
     </section>
   );
 };
