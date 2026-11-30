@@ -98,7 +98,7 @@ const HeroSection = () => {
 
       {/* ── Main content ── */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-14 min-h-screen flex flex-col lg:flex-row items-center gap-12 lg:gap-16"
-        style={{ paddingTop: "clamp(80px, 14vw, 110px)", paddingBottom: "3rem" }}
+        style={{ paddingTop: "clamp(100px, 16vw, 120px)", paddingBottom: "3rem" }}
       >
 
         {/* Left column — text */}
