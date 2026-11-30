@@ -115,7 +115,8 @@ const ContactComponent = forwardRef((_, ref) => {
                     Address
                   </p>
                   <p className="text-sm leading-relaxed text-[#E7F1FB]">
-                    SF 2A MOTI MANJIL RADHIKA VIHAR MATHURA UTTAR PRADESH 281001
+                    PLOT NO. 3, GROUND FLOOR OFFICE, RADHIKA VIHAR PHASE 2, NH-2,
+                    KRISHNA NAGAR, NEAR CITY CENTER MALL, MATHURA, UTTAR PRADESH 281001
                     INDIA
                   </p>
                 </div>

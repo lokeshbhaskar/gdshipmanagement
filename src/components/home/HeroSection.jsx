@@ -54,6 +54,15 @@ const HeroSection = () => {
           >
             GDSHIP MANAGEMENT PRIVATE LIMITED
           </MotionH1>
+          <MotionP
+            variants={textVariant}
+            initial="hidden"
+            animate="visible"
+            custom={0.3}
+            className="text-[#E8B84B] text-sm md:text-base font-semibold tracking-wide drop-shadow-md"
+          >
+            Issue by DGMA( GOVT OF INDIA )
+          </MotionP>
           <p className="text-white text-base md:text-lg lg:text-lg font-medium tracking-wide drop-shadow-md">
             RSPL NO . -MUM 162254
             (16/07/2024 -16/07/29)

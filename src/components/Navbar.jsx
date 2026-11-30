@@ -85,8 +85,8 @@ const Navbar = () => {
           <div className="flex items-center gap-2">
             <CiLocationOn className="text-xl" />
             <div className="flex flex-col text-xs lg:text-sm">
-              <span>SF 2A, MOTI MANJIL RADHIKA VIHAR</span>
-              <span>MATHURA, U.P. - 281001</span>
+              <span>PLOT NO. 3, GROUND FLOOR OFFICE, RADHIKA VIHAR PHASE 2</span>
+              <span>NH-2, KRISHNA NAGAR, NEAR CITY CENTER MALL, MATHURA, U.P. - 281001</span>
             </div>
           </div>
 
