@@ -58,7 +58,7 @@ const Navbar = () => {
           className="w-full flex items-center justify-between px-8 lg:px-14 text-xs"
           style={{
             height: `${TOPBAR_H}px`,
-            background: "rgba(2,18,36,0.95)",
+            background: "rgba(0,0,0,0.70)",
             borderBottom: "1px solid rgba(30,58,92,0.35)",
           }}
         >
