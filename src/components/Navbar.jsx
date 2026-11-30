@@ -58,7 +58,7 @@ const Navbar = () => {
           className="w-full flex items-center justify-between px-8 lg:px-14 text-xs"
           style={{
             height: `${TOPBAR_H}px`,
-            background: "rgba(2,10,22,0.98)",
+            background: "rgba(2,18,36,0.95)",
             borderBottom: "1px solid rgba(30,58,92,0.35)",
           }}
         >
@@ -104,11 +104,11 @@ const Navbar = () => {
           className="w-full"
           style={{
             height: `${NAV_H}px`,
-            background: scrolled ? "rgba(2,10,22,0.98)" : "rgba(2,22,40,0.82)",
+            background: scrolled ? "rgba(2,18,36,0.98)" : "rgba(2,22,40,0.80)",
             borderBottom: "1px solid rgba(30,58,92,0.5)",
             backdropFilter: "blur(18px)",
             WebkitBackdropFilter: "blur(18px)",
-            boxShadow: scrolled ? "0 4px 24px rgba(0,0,0,0.5)" : "none",
+            boxShadow: scrolled ? "0 4px 24px rgba(0,0,0,0.4)" : "none",
             transition: "background 0.3s ease, box-shadow 0.3s ease",
           }}
         >
