@@ -63,7 +63,7 @@ const Navbar = () => {
           }}
         >
           <span style={{ color: "#ffffff", fontWeight: 500, whiteSpace: "nowrap" }}>
-            SF 2A, Moti Manjil Radhika Vihar, Mathura, U.P. - 281001
+            Plot No. 3, Ground Floor, Radhika Vihar Phase 2, NH-2, Krishna Nagar, Near City Center Mall, Mathura, U.P. - 281001
           </span>
           <div className="flex items-center gap-5">
             <a
