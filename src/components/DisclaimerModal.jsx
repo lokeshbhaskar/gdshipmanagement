@@ -19,14 +19,14 @@ const DisclaimerModal = () => {
 
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4 sm:p-6"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="disclaimer-modal-title"
     >
-      <div className="w-full max-w-lg rounded-2xl bg-white text-slate-800 shadow-[0_20px_50px_rgba(2,35,70,0.28)] border border-slate-200 overflow-hidden">
+      <div className="w-full max-w-lg rounded-2xl bg-[#022346] text-[#F4EDE8] shadow-[0_20px_50px_rgba(0,0,0,0.55)] border border-white/20 overflow-hidden">
         {/* Top corporate accent */}
-        <div className="h-1.5 w-full bg-[#022346]" />
+        <div className="h-1.5 w-full bg-[#E8B84B]" />
 
         <div className="relative p-5 sm:p-7 md:p-8">
           {/* Close button (top-right) */}
@@ -41,16 +41,16 @@ const DisclaimerModal = () => {
 
           {/* Header */}
           <div className="flex items-center gap-3 mb-4 pr-8">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#022346]/10 text-[#022346]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8B84B]/15 text-[#E8B84B]">
               <ShieldAlert className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#E8B84B]">
                 Official Notice
               </p>
               <h2
                 id="disclaimer-modal-title"
-                className="text-lg sm:text-xl font-bold text-[#022346] leading-snug"
+                className="text-lg sm:text-xl font-bold text-[#F4EDE8] leading-snug"
               >
                 Recruitment Disclaimer
               </h2>
@@ -58,7 +58,7 @@ const DisclaimerModal = () => {
           </div>
 
           {/* Exact disclaimer text */}
-          <div className="space-y-3 text-sm sm:text-[15px] leading-relaxed font-bold text-[#5C3A21]">
+          <div className="space-y-3 text-sm sm:text-[15px] leading-relaxed font-bold text-[#F9F7F4]">
             <p>
               We do not appoint or operate through any agents or sub-agents. We
               do not charge or collect any fees, commissions, or service charges
@@ -70,10 +70,17 @@ const DisclaimerModal = () => {
               If you come across any employee involved in such practices, please
               report the matter by emailing{" "}
               <a
-                href="mailto:info@adshipmanagement.com"
-                className="font-bold text-[#3F2410] underline decoration-[#5C3A21]/50 underline-offset-2 hover:text-[#7A4B2A]"
+                href="mailto:info@gdshipmanagement.in"
+                className="font-bold text-[#E8B84B] underline decoration-[#E8B84B]/50 underline-offset-2 hover:text-[#F6BD62]"
               >
-                info@adshipmanagement.com
+                info@gdshipmanagement.in
+              </a>{" "}
+              or{" "}
+              <a
+                href="mailto:gdshipmanagement2022@gmail.com"
+                className="font-bold text-[#E8B84B] underline decoration-[#E8B84B]/50 underline-offset-2 hover:text-[#F6BD62]"
+              >
+                gdshipmanagement2022@gmail.com
               </a>
             </p>
           </div>
