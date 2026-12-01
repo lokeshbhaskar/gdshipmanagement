@@ -6,6 +6,7 @@ import './App.css'
 import Layout from './components/Layout'
 import { lazy, Suspense } from 'react';
 import ScrollToTop from './components/ScrollToTop';
+import DisclaimerModal from './components/DisclaimerModal';
 
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
@@ -19,6 +20,7 @@ function App() {
 
   return (
     <>
+      <DisclaimerModal />
       <ScrollToTop />
       <Routes>
         <Route element={<Layout />}>
