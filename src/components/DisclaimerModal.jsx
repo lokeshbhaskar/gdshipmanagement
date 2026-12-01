@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ShieldAlert, X } from "lucide-react";
+import { X } from "lucide-react";
 
 const DisclaimerModal = () => {
   const [isOpen, setIsOpen] = useState(true);
@@ -41,8 +41,12 @@ const DisclaimerModal = () => {
 
           {/* Header */}
           <div className="flex items-center gap-3 mb-4 pr-8">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8B84B]/15 text-[#E8B84B]">
-              <ShieldAlert className="h-5 w-5" />
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/95 p-1 shadow-sm">
+              <img
+                src="/GD LOGO.png"
+                alt="GD Ship Management"
+                className="h-full w-full object-contain"
+              />
             </div>
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-widest text-[#E8B84B]">
